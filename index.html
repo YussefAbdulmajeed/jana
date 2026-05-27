@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>لأغلى شخص عندي 🤍</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Cairo", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #ffe0ea, #fff6f9);
+        overflow-x: hidden;
+        color: #444;
+      }
+
+      .container {
+        width: 100%;
+        min-height: 100vh;
+        padding: 20px 15px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+      }
+
+      .title {
+        text-align: center;
+        animation: fadeIn 2s ease;
+      }
+
+      .title h1 {
+        font-size: clamp(2rem, 7vw, 3rem);
+        color: #ff4f87;
+        margin-bottom: 10px;
+      }
+
+      .title p {
+        color: #666;
+        font-size: 1rem;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 900px;
+        background: white;
+        border-radius: 25px;
+        padding: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        animation: float 5s ease-in-out infinite;
+      }
+
+      .photos {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+        justify-self: start;
+
+      }
+
+      .photos img {
+        width: 100%;
+        max-width: 275px;
+        border-radius: 15px;
+        object-fit: cover;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+
+      }
+
+      .section-title {
+        color: #ff4f87;
+        margin-bottom: 15px;
+        text-align: center;
+        font-size: 1.5rem;
+      }
+
+      .message {
+        line-height: 2.1;
+        font-size: 1rem;
+        text-align: center;
+        color: #555;
+      }
+
+      .message span {
+        color: #ff4f87;
+        font-weight: bold;
+      }
+
+      .heart {
+        text-align: center;
+        font-size: 3rem;
+        margin-top: 20px;
+        animation: pulse 1.5s infinite;
+      }
+
+      .footer {
+        margin-top: 15px;
+        text-align: center;
+        color: #777;
+      }
+
+      .last-message {
+        text-align: center;
+        font-size: 1.2rem;
+        color: #ff4f87;
+        font-weight: bold;
+        margin-top: 40px;
+        padding: 20px;
+        animation: pulse 2s infinite;
+      }
+
+      .floating-hearts span {
+        position: fixed;
+        bottom: -20px;
+        animation: hearts 10s linear infinite;
+        font-size: 22px;
+        color: #ff7aa8;
+      }
+
+      .floating-hearts span:nth-child(1) {
+        left: 10%;
+        animation-duration: 8s;
+      }
+
+      .floating-hearts span:nth-child(2) {
+        left: 30%;
+        animation-duration: 11s;
+      }
+
+      .floating-hearts span:nth-child(3) {
+        left: 50%;
+        animation-duration: 9s;
+      }
+
+      .floating-hearts span:nth-child(4) {
+        left: 70%;
+        animation-duration: 7s;
+      }
+
+      .floating-hearts span:nth-child(5) {
+        left: 90%;
+        animation-duration: 12s;
+      }
+
+      @keyframes hearts {
+        0% {
+          transform: translateY(0);
+          opacity: 0;
+        }
+
+        20% {
+          opacity: 1;
+        }
+
+        100% {
+          transform: translateY(-110vh);
+          opacity: 0;
+        }
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+
+        50% {
+          transform: scale(1.15);
+        }
+
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0px);
+        }
+
+        50% {
+          transform: translateY(-8px);
+        }
+
+        100% {
+          transform: translateY(0px);
+        }
+      }
+
+      /* Password Screen */
+
+      #passwordScreen {
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(135deg, #ffe0ea, #fff6f9);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+      }
+
+      .password-box {
+        background: white;
+        padding: 30px;
+        border-radius: 25px;
+        width: 90%;
+        max-width: 350px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .password-box h2 {
+        color: #ff4f87;
+        margin-bottom: 20px;
+      }
+
+      .password-box input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 12px;
+        border: 1px solid #ddd;
+        margin-bottom: 15px;
+        outline: none;
+        font-size: 1rem;
+      }
+
+      .password-box button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 12px;
+        background: #ff4f87;
+        color: white;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .password-box button:hover {
+        transform: scale(1.03);
+      }
+
+      #errorText {
+        color: red;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <!-- Password Screen -->
+
+    <div id="passwordScreen">
+      <div class="password-box">
+
+        <h2>ادخل الباسورد 🤍</h2>
+
+        <input
+          type="password"
+          id="passwordInput"
+          placeholder="الباسورد"
+        />
+
+        <button onclick="checkPassword()">دخول</button>
+
+        <p id="errorText"></p>
+
+      </div>
+    </div>
+
+    <!-- Music -->
+
+    <audio id="bgMusic" loop>
+      <source src="WhatsApp Audio 2026-05-27 at 11.25.49 PM.mpeg" type="audio/mpeg" />
+    </audio>
+
+    <!-- Floating Hearts -->
+
+    <div class="floating-hearts">
+      <span>🤍</span>
+      <span>✨</span>
+      <span>💖</span>
+      <span>🤍</span>
+      <span>✨</span>
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="container">
+
+      <!-- Title -->
+
+      <div class="title">
+        <h1>لأغلى شخص عندي 🤍</h1>
+
+        <p>
+          الصفحة دي معمولالك بكل الحب والذكريات والمشاعر الحلوة ✨
+        </p>
+      </div>
+
+      <!-- First Card -->
+
+      <div class="card">
+
+        <div class="photos">
+          <img src="WhatsApp Image 2026-05-27 at 11.31.33 PM.jpeg" alt="">
+          <img src="WhatsApp Image 2026-05-27 at 11.35.51 PM.jpeg" alt="">
+          <img src="WhatsApp Image 2026-05-27 at 11.35.53 PM.jpeg" alt="">
+        </div>
+
+        <h2 class="section-title">رسالة صغيرة 🤍</h2>
+
+        <div class="message">
+
+          أنا عارف إن الأيام الأخيرة مكانتش سهلة،
+          وعارف إن في أوقات بتحسي إن كل حاجة تقيلة عليكي.
+
+          <br><br>
+
+          بس حتى في أصعب لحظاتك،
+          أتمنى تفتكري إنك شخص جميل جدًا ومحبوب بصدق.
+
+          <br><br>
+
+          <span>
+            إنتِ تستحقي الحب والراحة والسعادة دائمًا 🤍
+          </span>
+
+          <br><br>
+
+          وجودك بيخلي الدنيا أهدى وأجمل،
+          وطريقتك في الاهتمام بالناس حاجة نادرة فعلًا.
+
+        </div>
+
+      </div>
+
+      <!-- Second Card -->
+
+      <div class="card">
+
+        <h2 class="section-title">إنتِ بالنسبالي 🤍</h2>
+
+        <div class="message">
+
+          يمكن إنتِ مش مستوعبة قد إيه إنتِ مهمة بالنسبالي...
+
+          <br><br>
+
+          بقيتي من أكتر الأشخاص اللي بيريحوا قلبي بدون أي مجهود.
+
+          <br><br>
+
+          شكرًا على كل ضحكة،
+          وكل كلام،
+          وكل مرة فضلتي موجودة فيها جنبي.
+
+          <br><br>
+
+          <span>
+            الحياة فعلًا بتكون ألطف وإنتِ فيها ✨
+          </span>
+
+        </div>
+
+      </div>
+
+      <!-- Third Card -->
+
+      <div class="card">
+
+        <h2 class="section-title">اعتذار من قلبي 🤍</h2>
+
+        <div class="message">
+
+          وآسف على أي مرة جرحتك فيها،
+          أو فهمتك غلط،
+          أو قصرت معاكي بدون قصد.
+
+          <br><br>
+
+          ولو في يوم خليتك تحسي إنك مش مهمة عندي،
+          فأنا فعلًا آسف.
+
+          <br><br>
+
+          <span>
+            إنتِ عمرك ما كنتي شخص عادي بالنسبة ليا 🤍
+          </span>
+
+        </div>
+
+      </div>
+
+      <!-- Last Card -->
+
+      <div class="card">
+
+        <h2 class="section-title">افتكري دايمًا 🤍</h2>
+
+        <div class="message">
+
+          مهما الدنيا صعبت...
+          ومهما تعبتي...
+
+          <br><br>
+
+          إنتِ مش لوحدك أبدًا.
+
+          <br><br>
+
+          وأنا دايمًا هكون موجود علشانك،
+          في أحسن أيامك،
+          وفي أصعب أيامك.
+
+          <br><br>
+
+          <span>
+            خليكِ دايمًا... لأن وجودك فرق 🤍
+          </span>
+
+        </div>
+
+        <div class="heart">💖</div>
+
+      </div>
+
+      <!-- Footer -->
+
+      <div class="footer">
+        معمول بكل الحب ✨
+      </div>
+
+      <!-- Last Message -->
+
+      <div class="last-message">
+        طول ما إحنا سوا.. هتعدي يا جنجون 🤍
+      </div>
+
+    </div>
+
+    <!-- JavaScript -->
+
+    <script>
+
+      const correctPassword = "2772007";
+
+      function checkPassword() {
+
+        const input =
+          document.getElementById("passwordInput").value;
+
+        if (input === correctPassword) {
+
+          document.getElementById(
+            "passwordScreen"
+          ).style.display = "none";
+
+          document.getElementById("bgMusic").play();
+
+        } else {
+
+          document.getElementById(
+            "errorText"
+          ).innerText = "الباسورد غلط 🤍";
+
+        }
+      }
+
+    </script>
+
+  </body>
+</html>
