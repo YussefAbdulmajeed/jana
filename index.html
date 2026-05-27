@@ -274,6 +274,155 @@
         color: red;
         margin-top: 10px;
       }
+
+      /* ================= RESPONSIVE ================= */
+
+@media (max-width: 1024px) {
+
+  .container {
+    padding: 25px 18px;
+  }
+
+  .card {
+    padding: 22px;
+  }
+
+  .photos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .title h1 {
+    font-size: 2.5rem;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .container {
+    padding: 20px 15px;
+    gap: 20px;
+  }
+
+  .card {
+    padding: 18px;
+    border-radius: 20px;
+  }
+
+  .photos {
+    grid-template-columns: 1fr;
+  }
+
+  .photos img {
+    width: 100%;
+    height: auto;
+    max-height: 420px;
+    object-fit: cover;
+  }
+
+  .title h1 {
+    font-size: 2rem;
+  }
+
+  .title p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  .section-title {
+    font-size: 1.4rem;
+  }
+
+  .message {
+    font-size: 0.97rem;
+    line-height: 2;
+  }
+
+  .heart {
+    font-size: 3rem;
+  }
+
+  .last-message {
+    font-size: 1.1rem;
+    padding: 15px;
+    margin-top: 30px;
+  }
+
+  .password-box {
+    width: 95%;
+    padding: 25px 20px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .container {
+    padding: 15px 12px;
+  }
+
+  .card {
+    padding: 15px;
+    border-radius: 18px;
+  }
+
+  .title h1 {
+    font-size: 1.7rem;
+  }
+
+  .title p {
+    font-size: 0.9rem;
+  }
+
+  .section-title {
+    font-size: 1.25rem;
+  }
+
+  .message {
+    font-size: 0.92rem;
+    line-height: 1.9;
+  }
+
+  .photos img {
+    border-radius: 15px;
+  }
+
+  .heart {
+    font-size: 2.5rem;
+  }
+
+  .last-message {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .password-box h2 {
+    font-size: 1.3rem;
+  }
+
+  .password-box input,
+  .password-box button {
+    font-size: 0.95rem;
+    padding: 10px;
+  }
+
+}
+
+/* Better scaling */
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  overflow-x: hidden;
+}
     </style>
   </head>
 
@@ -334,9 +483,9 @@
       <div class="card">
 
         <div class="photos">
-          <img src="WhatsApp Image 2026-05-27 at 11.31.33 PM.jpeg" alt="">
-          <img src="WhatsApp Image 2026-05-27 at 11.35.51 PM.jpeg" alt="">
-          <img src="WhatsApp Image 2026-05-27 at 11.35.53 PM.jpeg" alt="">
+          <img src="1.jpeg" alt="">
+          <img src="2.jpeg" alt="">
+          <img src="3.jpeg" alt="">
         </div>
 
         <h2 class="section-title">رسالة صغيرة 🤍</h2>
